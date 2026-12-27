@@ -316,7 +316,7 @@ async function discoveryPage(){
   db.from('product_reviews').select('product_id,rating').eq('is_published',true).limit(500),
   session?db.from('shop_followers').select('shop_id').eq('customer_id',session.user.id):Promise.resolve({data:[],error:null})
  ]);
- const error=sr.error||ir.error;
+ const error=[sr,pr,ir,cr,rr,fr].find(x=>x&&x.error)?.error;
  if(error)return '<section class="vp-discovery"><div class="empty">Les contenus ne peuvent pas être chargés pour le moment : '+esc(error.message||'erreur de connexion')+'.</div><button onclick="loadHomeDiscovery()">Réessayer</button></section>';
  const S=sr.data||[],P=pr.data||[],I=ir.data||[],C=cr.data||[],R=rr.data||[],followed=new Set((fr.data||[]).map(x=>x.shop_id)),byId=Object.fromEntries(S.map(x=>[x.id,x])),ratings={};R.forEach(x=>{if(!ratings[x.product_id])ratings[x.product_id]=[];ratings[x.product_id].push(Number(x.rating))});
  const shopCards=S.slice(0,12).map(x=>'<a class="card vp-shop-chip" data-kind="shop" data-type="'+esc(x.business_type||'')+'" data-search="'+esc((x.name+' '+(x.description||'')).toLowerCase())+'" href="/?shop='+encodeURIComponent(x.slug)+'">'+(x.logo_url?'<img src="'+esc(x.logo_url)+'" alt="">':'<div class="vp-feed-logo"></div>')+'<div><b>'+esc(x.name)+'</b><p class="muted">'+esc(type(x.business_type))+'</p></div><span style="margin-left:auto">→</span></a>').join('');
