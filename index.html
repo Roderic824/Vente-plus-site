@@ -22,18 +22,9 @@ db.from('orders').select('id',{count:'exact',head:true})
 const err=shopsRes.error||profilesRes.error||ordersRes.error;
 if(err){el.innerHTML='<div class="empty">Impossible de charger les données : '+esc(err.message)+'</div>';return}
 const allShops=shopsRes.data||[],users=profilesRes.data||[];
-el.innerHTML=`<div class="grid">
-<div class="card"><span class="muted">Établissements</span><h2>${allShops.length}</h2></div>
-<div class="card"><span class="muted">Comptes créés</span><h2>${users.length}</h2></div>
-<div class="card"><span class="muted">Commandes</span><h2>${ordersRes.count??0}</h2></div>
-<div class="card"><span class="muted">Établissements actifs</span><h2>${allShops.filter(x=>x.is_active).length}</h2></div>
-</div>
-<div class="card"><div class="row"><h2>Établissements</h2><span class="pill">${allShops.length} au total</span></div>
-${allShops.map(x=>`<div class="row" style="padding:14px 0;border-bottom:1px solid var(--line)"><div><b>${esc(x.name)}</b><p class="muted">${type(x.business_type)} · ${x.is_active?'Actif':'Suspendu'}</p><small><a target="_blank" href="/?shop=${encodeURIComponent(x.slug)}">Voir la vitrine</a></small></div><div><button class="light" onclick="adminToggleShop('${x.id}',${!x.is_active})">${x.is_active?'Suspendre':'Réactiver'}</button></div></div>`).join('')||'<div class="empty">Aucun établissement enregistré.</div>'}</div>
-<div class="card"><div class="row"><h2>Comptes utilisateurs</h2><span class="pill">${users.length} au total</span></div>
-${users.map(u=>`<div class="row" style="padding:12px 0;border-bottom:1px solid var(--line)"><div><b>${esc(u.full_name||'Nom non renseigné')}</b><p class="muted">Inscrit le ${new Date(u.created_at).toLocaleDateString('fr-FR')}</p></div><span class="pill">${u.role==='platform_admin'?'Administrateur':'Utilisateur'}</span></div>`).join('')||'<div class="empty">Aucun compte.</div>'}</div>
-<p class="muted">Les suspensions masquent la vitrine publique sans supprimer les données de l’établissement.</p>
-<button class="ghost" onclick="document.getElementById('stats').innerHTML=''">Fermer l’administration</button>`;
+const shopRows=allShops.map(x=>'<div class="row" style="padding:14px 0;border-bottom:1px solid var(--line)"><div><b>'+esc(x.name)+'</b><p class="muted">'+type(x.business_type)+' · '+(x.is_active?'Actif':'Suspendu')+'</p><small><a target="_blank" href="/?shop='+encodeURIComponent(x.slug)+'">Voir la vitrine</a></small></div><div><button class="light" onclick="adminToggleShop(\''+x.id+'\','+(!x.is_active)+')">'+(x.is_active?'Suspendre':'Réactiver')+'</button></div></div>').join('');
+const userRows=users.map(u=>'<div class="row" style="padding:12px 0;border-bottom:1px solid var(--line)"><div><b>'+esc(u.full_name||'Nom non renseigné')+'</b><p class="muted">Inscrit le '+new Date(u.created_at).toLocaleDateString('fr-FR')+'</p></div><span class="pill">'+(u.role==='platform_admin'?'Administrateur':'Utilisateur')+'</span></div>').join('');
+el.innerHTML='<div class="grid"><div class="card"><span class="muted">Établissements</span><h2>'+allShops.length+'</h2></div><div class="card"><span class="muted">Comptes créés</span><h2>'+users.length+'</h2></div><div class="card"><span class="muted">Commandes</span><h2>'+(ordersRes.count??0)+'</h2></div><div class="card"><span class="muted">Établissements actifs</span><h2>'+allShops.filter(x=>x.is_active).length+'</h2></div></div><div class="card"><div class="row"><h2>Établissements</h2><span class="pill">'+allShops.length+' au total</span></div>'+(shopRows||'<div class="empty">Aucun établissement enregistré.</div>')+'</div><div class="card"><div class="row"><h2>Comptes utilisateurs</h2><span class="pill">'+users.length+' au total</span></div>'+(userRows||'<div class="empty">Aucun compte.</div>')+'</div><p class="muted">Les suspensions masquent la vitrine publique sans supprimer les données de l’établissement.</p><button class="ghost" onclick="document.getElementById(\'stats\').innerHTML=\'\'">Fermer l’administration</button>';
 }
 async function adminToggleShop(id,active){
 if(profile?.role!=='platform_admin')return note("Accès refusé.");
