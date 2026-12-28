@@ -442,6 +442,65 @@ footer{background:#fff;border-top:1px solid var(--line);color:#8b94a6}
 @media(max-width:850px){#storeProductGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.vp-shop-cover{min-height:255px}.vp-shop-cover-inner{align-items:center;flex-direction:column;text-align:center;padding:30px 0 24px}.vp-shop-info-grid{grid-template-columns:1fr}.vp-store-tools{grid-template-columns:1fr}#storeProductGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.vp-product-card-media{height:150px}.store-product .inside{padding:11px}.store-product .inside p{font-size:12px;line-height:1.4}.store-product .inside>.row{align-items:flex-start;flex-direction:column}.store-product .inside>.row button{width:100%}}
 .vp-account-details{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:14px;background:#fafaff}.vp-account-details p{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:9px 0}@media(max-width:600px){.vp-account-details p{display:block}}
+
+/* VENTE PLUS — discovery cards and action clarity */
+@media (max-width: 600px) {
+  .vp-shop-grid#vpShopGrid {
+    display:flex !important;
+    flex-wrap:nowrap !important;
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    gap:12px !important;
+    padding:2px 2px 12px !important;
+    margin:12px -1px 18px !important;
+    scroll-snap-type:x mandatory;
+    overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;
+  }
+  #vpShopGrid .vp-shop-chip {
+    flex:0 0 min(78%, 285px) !important;
+    min-width:0 !important;
+    scroll-snap-align:start;
+  }
+}
+.vp-feed-actions {
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:8px !important;
+  align-items:stretch !important;
+  width:100%;
+}
+.vp-feed-actions > a.btn {
+  display:flex !important;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  min-height:44px;
+  padding:10px 9px !important;
+  text-align:center;
+  white-space:normal !important;
+  overflow-wrap:break-word;
+  word-break:normal;
+  line-height:1.25;
+  font-size:13px !important;
+  border-radius:11px;
+}
+.vp-feed-actions > .vp-product-detail-link,
+.vp-feed-actions > button {
+  justify-self:start;
+  align-self:center;
+  min-width:0;
+  max-width:100%;
+}
+.vp-feed-actions > .vp-product-detail-link {grid-column:1; padding:7px 2px; line-height:1.3;}
+.vp-feed-actions > button {grid-column:2; justify-self:end;}
+@media (max-width: 380px) {
+  .vp-feed-actions {gap:7px !important;}
+  .vp-feed-actions > a.btn {font-size:12px !important;padding:9px 6px !important;min-height:43px;}
+}
 </style></head><body><header><a class="logo" href="/" style="color:inherit;text-decoration:none">VENTE <span>PLUS</span></a><div class="vp-header-actions" id="vpHeaderNav"><button class="light" onclick="openExplore()">Découvrir</button><a class="btn ghost" href="/?audience=merchant">Espace commerçant</a><button class="ghost" onclick="authPage('login')">Connexion</button></div></header><main id="app"></main><footer>© 2026 VENTE PLUS — Une plateforme, plusieurs activités.</footer><script>
 const SUPABASE_URL='https://gkslcvfxkmrmtltwjwey.supabase.co',KEY='sb_publishable_2ZtlvkAOfs_CUhBOXgoIJg_QHN3Q2iZ';let db=null,supabaseReady=null,session=null,profile=null,shops=[],shop=null,tab='home',cart={};let liveChannel=null,shopDeliveryZones=[];
 function ensureDb(){if(db)return Promise.resolve(db);if(supabaseReady)return supabaseReady;supabaseReady=(async()=>{const loadScript=src=>new Promise((resolve,reject)=>{const s=document.createElement('script');let done=false;const finish=(err)=>{if(done)return;done=true;clearTimeout(timer);if(err){s.remove();reject(err)}else resolve()};const timer=setTimeout(()=>finish(new Error('Délai dépassé : '+src)),12000);s.src=src;s.async=true;s.onload=()=>finish();s.onerror=()=>finish(new Error('Chargement impossible : '+src));document.head.appendChild(s)});let lastError;for(const src of ['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2','https://unpkg.com/@supabase/supabase-js@2']){try{if(!window.supabase?.createClient)await loadScript(src);if(window.supabase?.createClient){db=window.supabase.createClient(SUPABASE_URL,KEY);return db}}catch(e){lastError=e}}try{const mod=await import('https://esm.sh/@supabase/supabase-js@2');if(mod.createClient){db=mod.createClient(SUPABASE_URL,KEY);return db}}catch(e){lastError=e}throw new Error('Connexion au service impossible. Vérifiez votre Internet puis réessayez. '+(lastError?.message||''))})().catch(err=>{supabaseReady=null;throw err});return supabaseReady}
