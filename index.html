@@ -798,7 +798,7 @@ function filterExplore(){
  cards.sort((a,b)=>{if(sort==='price-asc')return (a.dataset.price===''?Infinity:Number(a.dataset.price))-(b.dataset.price===''?Infinity:Number(b.dataset.price));if(sort==='price-desc')return (b.dataset.price===''?-Infinity:Number(b.dataset.price))-(a.dataset.price===''?-Infinity:Number(a.dataset.price));return new Date(b.dataset.date||0)-new Date(a.dataset.date||0)});
  cards.forEach(el=>{if(feed)feed.appendChild(el);el.style.display='none'});
  const matches=cards.filter(el=>{
-  const k=el.dataset.kind,kindOk=exploreKind==='all'||(exploreKind==='favorites'?k==='product'&&favorites.includes(el.dataset.favoriteId):exploreKind==='following'?el.dataset.followed==='true':k===exploreKind);
+  const k=el.dataset.kind,kindOk=q?true:exploreKind==='all'?k!=='shop':(exploreKind==='favorites'?k==='product'&&favorites.includes(el.dataset.favoriteId):exploreKind==='following'?el.dataset.followed==='true':k===exploreKind);
   const hay=el.dataset.keywords||el.dataset.search||'',searchOk=!q||(hay.includes(q)||tokens.every(token=>hay.includes(token)));
   const typeOk=!t||normalizeBusinessSector(el.dataset.type)===normalizeBusinessSector(t);
   const categoryOk=!cat||(el.dataset.category||'')===cat;
