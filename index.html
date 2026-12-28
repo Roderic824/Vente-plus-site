@@ -441,7 +441,141 @@ footer{background:#fff;border-top:1px solid var(--line);color:#8b94a6}
 .vp-preview-see-all{color:var(--p-dark);font-size:13px;font-weight:850;text-decoration:none}
 @media(max-width:850px){#storeProductGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.vp-shop-cover{min-height:255px}.vp-shop-cover-inner{align-items:center;flex-direction:column;text-align:center;padding:30px 0 24px}.vp-shop-info-grid{grid-template-columns:1fr}.vp-store-tools{grid-template-columns:1fr}#storeProductGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.vp-product-card-media{height:150px}.store-product .inside{padding:11px}.store-product .inside p{font-size:12px;line-height:1.4}.store-product .inside>.row{align-items:flex-start;flex-direction:column}.store-product .inside>.row button{width:100%}}
-.vp-account-details{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:14px;background:#fafaff}.vp-account-details p{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:9px 0}@media(max-width:600px){.vp-account-details p{display:block}}</style></head><body><header><a class="logo" href="/" style="color:inherit;text-decoration:none">VENTE <span>PLUS</span></a><div class="vp-header-actions" id="vpHeaderNav"><button class="light" onclick="openExplore()">Découvrir</button><a class="btn ghost" href="/?audience=merchant">Espace commerçant</a><button class="ghost" onclick="authPage('login')">Connexion</button></div></header><main id="app"></main><footer>© 2026 VENTE PLUS — Une plateforme, plusieurs activités.</footer><script>
+.vp-account-details{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:14px;background:#fafaff}.vp-account-details p{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:9px 0}@media(max-width:600px){.vp-account-details p{display:block}}
+/* VENTE PLUS — finition mobile premium, harmonisée avec le bureau */
+@media (max-width: 700px) {
+  body { font-size: 14px; }
+  .wrap { width: min(100% - 30px, 1180px); }
+  header {
+    height: 68px !important; min-height: 68px !important;
+    padding: 0 15px !important; gap: 10px !important;
+    background: rgba(255,255,255,.97);
+    box-shadow: 0 3px 18px rgba(24,32,54,.045);
+  }
+  header .logo { font-size: 20px !important; letter-spacing: -.8px; }
+  .vp-header-actions { flex: 0 1 auto; gap: 6px !important; max-width: calc(100% - 105px); }
+  .vp-header-actions button, .vp-header-actions .btn {
+    min-height: 38px; padding: 9px 11px !important;
+    border-radius: 11px; font-size: 11px !important;
+  }
+  .section { padding-top: 38px; padding-bottom: 38px; }
+  .panel, .workspace-content .card { border-radius: 17px; }
+  .panel { padding: 19px; }
+  .workspace-layout { gap: 15px !important; margin-top: 14px; }
+  .workspace-nav {
+    position: sticky; top: 68px; z-index: 8;
+    display: flex; flex-wrap: nowrap; gap: 7px;
+    overflow-x: auto; overscroll-behavior-x: contain;
+    padding: 9px; border: 1px solid var(--line);
+    border-radius: 14px; background: rgba(255,255,255,.97);
+    box-shadow: 0 6px 18px rgba(24,32,54,.055);
+    scrollbar-width: thin;
+  }
+  .workspace-nav > * { flex: 0 0 auto; }
+  .workspace-content { min-width: 0; }
+  .workspace-content .card { padding: 17px; }
+  .vp-market-hero { padding: 39px 0 32px; }
+  .vp-market-hero-inner { gap: 22px; }
+  .vp-market-copy h1 { font-size: clamp(34px, 8.5vw, 45px); line-height: 1.06; letter-spacing: -1.6px; }
+  .vp-market-copy > p { font-size: 14px; line-height: 1.6; }
+  .vp-market-visual { border-radius: 19px; }
+  .vp-market-search { min-height: 54px; border-radius: 14px; }
+  .vp-sector-rail { gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .vp-sector-rail button { flex: 0 0 auto; border-radius: 999px; }
+  .vp-discovery { padding: 17px 0 42px !important; }
+  .vp-discovery-hero { padding: 23px 20px !important; border-radius: 19px !important; }
+  .vp-discovery-hero h1 { font-size: clamp(29px, 7.8vw, 38px) !important; line-height: 1.08; }
+  .vp-discovery-hero p { font-size: 13px !important; line-height: 1.55 !important; }
+  .vp-discovery-tools { margin: 16px 0 23px !important; }
+  .vp-discovery-search { min-height: 54px !important; padding: 6px 8px 6px 14px !important; border-radius: 15px !important; }
+  .vp-discovery-search input { font-size: 14px !important; padding: 10px 3px !important; }
+  .vp-filter-toggle { min-height: 40px; padding: 10px 12px !important; font-size: 12px !important; }
+  .vp-filter-panel { padding: 13px !important; gap: 10px !important; border-radius: 15px !important; }
+  .vp-filter-panel label { font-size: 11px !important; }
+  .vp-filter-panel select { min-height: 42px; padding: 10px !important; font-size: 12px !important; }
+  .vp-discovery-section-title { margin: 25px 0 12px !important; }
+  .vp-discovery-section-title h2 { font-size: 21px !important; letter-spacing: -.45px; }
+  .vp-discovery-section-title p { font-size: 13px !important; }
+  .vp-universe-grid {
+    display: grid !important; grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+    gap: 11px !important; overflow: visible !important;
+    padding: 2px 0 5px !important; margin: 10px 0 19px !important;
+  }
+  .vp-universe-tile {
+    width: auto !important; min-width: 0 !important; flex: initial !important;
+    height: auto !important; min-height: 166px !important;
+    padding: 14px !important; border-radius: 15px !important;
+  }
+  .vp-universe-tile b { font-size: 14px !important; line-height: 1.2; }
+  .vp-universe-tile small { font-size: 10px !important; line-height: 1.35; }
+  .vp-collections { margin: 19px 0 10px !important; }
+  .vp-collection-grid { gap: 10px !important; }
+  .vp-collection-card { min-height: 116px !important; padding: 13px !important; border-radius: 14px !important; }
+  .vp-collection-card b { font-size: 14px !important; }
+  .vp-collection-card small { font-size: 11px !important; }
+  .vp-shop-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 12px !important; }
+  .vp-shop-chip { border-radius: 15px; overflow: hidden; }
+  .vp-shop-chip-cover { height: 112px !important; }
+  .vp-shop-chip-info { padding: 12px !important; }
+  .vp-shop-chip-info b { font-size: 12px !important; line-height: 1.3; }
+  .vp-feed-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 12px !important; }
+  .vp-feed-card { border-radius: 15px; overflow: hidden; }
+  .vp-feed-image { height: 145px !important; min-height: 145px !important; }
+  .vp-feed-content { padding: 12px !important; }
+  .vp-feed-content h3 { min-height: 0 !important; font-size: 13px !important; line-height: 1.35; }
+  .vp-feed-content p { font-size: 11px !important; line-height: 1.45; }
+  .vp-feed-actions { display: grid; grid-template-columns: 1fr; gap: 7px !important; }
+  .vp-feed-actions .btn { min-height: 37px; padding: 9px 8px !important; font-size: 11px !important; }
+  .vp-home-hero { padding: 22px !important; border-radius: 19px !important; }
+  .vp-home-hero h1 { font-size: clamp(27px,7vw,35px); line-height: 1.1; }
+  .vp-home-metrics { gap: 10px; }
+  .vp-home-metric { padding: 14px; }
+  .vp-home-columns { gap: 13px; }
+  .vp-shop-cover { min-height: 245px !important; border-radius: 0 0 19px 19px; }
+  .vp-shop-cover-inner { gap: 13px !important; padding: 27px 0 22px !important; }
+  .vp-shop-logo { width: 76px; height: 76px; }
+  .vp-shop-info-grid { gap: 12px !important; }
+  .vp-store-tools { gap: 9px !important; }
+  .vp-store-tools input, .vp-store-tools select { min-height: 47px; border-radius: 12px; }
+  #storeProductGrid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 12px !important; }
+  .store-product { border-radius: 15px; overflow: hidden; }
+  .vp-product-card-media { height: 158px !important; border-radius: 0 !important; }
+  .store-product .inside { padding: 12px !important; }
+  .store-product .inside h3 { font-size: 13px; line-height: 1.35; }
+  .store-product .inside > .row { gap: 8px; }
+  .store-product .inside > .row button { min-height: 39px; border-radius: 10px; }
+  .vp-product-detail { gap: 17px !important; }
+  .vp-product-detail-image { border-radius: 17px; overflow: hidden; }
+  .vp-audience-hero { padding: 26px 21px !important; border-radius: 19px !important; }
+  .vp-audience-hero h1 { font-size: clamp(28px,7vw,38px); line-height: 1.1; }
+  .vp-audience-switch { gap: 9px !important; }
+  .vp-audience-switch a { padding: 14px !important; border-radius: 13px; }
+  .vp-showcase-details { gap: 10px !important; }
+  .vp-dashboard-preview { gap: 12px !important; }
+  .vp-market-merchant-cta { border-radius: 17px; }
+  button, .btn, input, select, textarea { touch-action: manipulation; }
+}
+@media (max-width: 430px) {
+  .wrap { width: calc(100% - 26px); }
+  header { padding: 0 12px !important; }
+  header .logo { font-size: 18px !important; }
+  .vp-header-actions { gap: 5px !important; }
+  .vp-header-actions button, .vp-header-actions .btn { padding: 8px 9px !important; font-size: 10px !important; }
+  .vp-universe-grid { gap: 9px !important; }
+  .vp-universe-tile { min-height: 150px !important; padding: 12px !important; }
+  .vp-feed-image { height: 128px !important; min-height: 128px !important; }
+  .vp-shop-chip-cover { height: 96px !important; }
+  .vp-product-card-media { height: 135px !important; }
+  .workspace-content .card { padding: 14px; }
+}
+@media (max-width: 360px) {
+  .vp-header-actions button, .vp-header-actions .btn { padding: 7px 8px !important; }
+  .vp-universe-tile { min-height: 140px !important; }
+  .vp-feed-grid, #storeProductGrid { gap: 9px !important; }
+  .vp-feed-content, .store-product .inside { padding: 10px !important; }
+}
+
+</style></head><body><header><a class="logo" href="/" style="color:inherit;text-decoration:none">VENTE <span>PLUS</span></a><div class="vp-header-actions" id="vpHeaderNav"><button class="light" onclick="openExplore()">Découvrir</button><a class="btn ghost" href="/?audience=merchant">Espace commerçant</a><button class="ghost" onclick="authPage('login')">Connexion</button></div></header><main id="app"></main><footer>© 2026 VENTE PLUS — Une plateforme, plusieurs activités.</footer><script>
 const SUPABASE_URL='https://gkslcvfxkmrmtltwjwey.supabase.co',KEY='sb_publishable_2ZtlvkAOfs_CUhBOXgoIJg_QHN3Q2iZ';let db=null,supabaseReady=null,session=null,profile=null,shops=[],shop=null,tab='home',cart={};let liveChannel=null,shopDeliveryZones=[];
 function ensureDb(){if(db)return Promise.resolve(db);if(supabaseReady)return supabaseReady;supabaseReady=(async()=>{const loadScript=src=>new Promise((resolve,reject)=>{const s=document.createElement('script');let done=false;const finish=(err)=>{if(done)return;done=true;clearTimeout(timer);if(err){s.remove();reject(err)}else resolve()};const timer=setTimeout(()=>finish(new Error('Délai dépassé : '+src)),12000);s.src=src;s.async=true;s.onload=()=>finish();s.onerror=()=>finish(new Error('Chargement impossible : '+src));document.head.appendChild(s)});let lastError;for(const src of ['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2','https://unpkg.com/@supabase/supabase-js@2']){try{if(!window.supabase?.createClient)await loadScript(src);if(window.supabase?.createClient){db=window.supabase.createClient(SUPABASE_URL,KEY);return db}}catch(e){lastError=e}}try{const mod=await import('https://esm.sh/@supabase/supabase-js@2');if(mod.createClient){db=mod.createClient(SUPABASE_URL,KEY);return db}}catch(e){lastError=e}throw new Error('Connexion au service impossible. Vérifiez votre Internet puis réessayez. '+(lastError?.message||''))})().catch(err=>{supabaseReady=null;throw err});return supabaseReady}
 const app=document.getElementById('app'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),cash=n=>new Intl.NumberFormat('fr-FR').format(n||0)+' FCFA',slug=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50);
