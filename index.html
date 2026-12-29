@@ -602,7 +602,7 @@ area.innerHTML='<div class="card"><h2>Toutes les commandes</h2><p class="muted">
 }
 async function adminToggleShop(id,on){
 if(profile?.role!=='platform_admin')return;
-const {error}=await db.from('shops').update({is_active:on}).eq('id',id);
+const {error}=await db.rpc('admin_set_shop_active',{p_shop_id:id,p_is_active:on});
 if(error){note('Modification impossible : '+error.message);return}
 note(on?'Établissement activé.':'Établissement désactivé.');await adminTab('shops')
 }
