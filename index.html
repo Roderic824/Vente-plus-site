@@ -615,6 +615,58 @@ footer{background:#fff;border-top:1px solid var(--line);color:#8b94a6}
 .imm-gallery-page-item img,.imm-gallery-page-item video{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}
 .imm-gallery-page-item span{display:none!important}
 @media(min-width:760px){.imm-gallery-page-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}.imm-gallery-page{padding:18px 24px 40px!important}}
+
+/* FINAL IMMIGRATION HERO HEADER OVERRIDE — keep actions separate from logo */
+.imm-store .imm-hero .imm-topline{
+  position:absolute!important;top:18px!important;right:18px!important;left:auto!important;
+  width:auto!important;height:auto!important;min-height:0!important;
+  padding:0!important;margin:0!important;background:transparent!important;
+  box-shadow:none!important;border:0!important;z-index:20!important;
+  display:flex!important;justify-content:flex-end!important;align-items:center!important;
+}
+.imm-store .imm-hero .imm-topline>span{display:none!important}
+.imm-store .imm-hero .imm-top-actions{
+  display:flex!important;gap:8px!important;align-items:center!important;
+  margin:0!important;position:static!important;z-index:21!important;
+}
+.imm-store .imm-hero .imm-top-actions button{
+  min-height:42px!important;padding:10px 16px!important;border-radius:999px!important;
+  border:1px solid #ffffffa8!important;background:#092b50d9!important;
+  color:#fff!important;font-weight:750!important;box-shadow:0 5px 18px #06172540!important;
+}
+.imm-store .imm-hero .imm-hero-brand{
+  position:absolute!important;top:82px!important;left:20px!important;right:auto!important;
+  width:auto!important;height:auto!important;min-height:0!important;max-width:calc(100% - 40px)!important;
+  display:flex!important;align-items:center!important;gap:12px!important;
+  padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;color:#fff!important;z-index:15!important;
+}
+.imm-store .imm-hero .imm-hero-brand>img,
+.imm-store .imm-hero .imm-hero-brand>.imm-brand-fallback{
+  display:grid!important;width:76px!important;height:76px!important;min-width:76px!important;
+  flex:0 0 76px!important;object-fit:cover!important;box-sizing:border-box!important;
+  border-radius:50%!important;border:3px solid #fff!important;padding:0!important;
+  background:#fff!important;box-shadow:0 5px 20px #06172566!important;
+}
+.imm-store .imm-hero .imm-hero-brand>div{
+  display:flex!important;flex-direction:column!important;gap:4px!important;
+  min-width:0!important;text-shadow:0 2px 10px #061725!important;
+}
+.imm-store .imm-hero .imm-hero-brand b{
+  color:#fff!important;font-size:clamp(16px,3vw,21px)!important;line-height:1.15!important;
+}
+.imm-store .imm-hero .imm-hero-brand small{
+  color:#f4f7fb!important;font-size:10px!important;letter-spacing:.8px!important;
+}
+.imm-store .imm-hero .imm-hero-copy{padding-top:178px!important}
+@media(max-width:560px){
+ .imm-store .imm-hero .imm-topline{top:16px!important;right:14px!important;left:auto!important;padding:0!important}
+ .imm-store .imm-hero .imm-top-actions button{min-height:38px!important;padding:8px 13px!important;font-size:12px!important}
+ .imm-store .imm-hero .imm-hero-brand{top:76px!important;left:16px!important;max-width:calc(100% - 32px)!important;gap:10px!important}
+ .imm-store .imm-hero .imm-hero-brand>img,
+ .imm-store .imm-hero .imm-hero-brand>.imm-brand-fallback{width:64px!important;height:64px!important;min-width:64px!important;flex-basis:64px!important}
+ .imm-store .imm-hero .imm-hero-copy{padding-top:158px!important}
+}
 </style>
 </head><body><header><a class="logo" href="/" style="color:inherit;text-decoration:none">VENTE <span>PLUS</span></a><div class="vp-header-actions" id="vpHeaderNav"><button class="light" onclick="openExplore()">Découvrir</button><button class="ghost" onclick="openMoments()">Moments</button><a class="btn ghost" href="/?audience=merchant">Espace commerçant</a><button class="ghost" onclick="authPage('login')">Connexion</button></div></header><main id="app"></main><footer>© 2026 VENTE PLUS — Une plateforme, plusieurs activités.</footer><script>
 const SUPABASE_URL='https://gkslcvfxkmrmtltwjwey.supabase.co',KEY='sb_publishable_2ZtlvkAOfs_CUhBOXgoIJg_QHN3Q2iZ';let db=null,supabaseReady=null,session=null,profile=null,shops=[],shop=null,tab='home',cart={};let liveChannel=null,shopDeliveryZones=[];
