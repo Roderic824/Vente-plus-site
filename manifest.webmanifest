@@ -1,0 +1,34 @@
+{
+  "id": "/",
+  "name": "VENTE PLUS",
+  "short_name": "VENTE PLUS",
+  "description": "Une plateforme pour découvrir et gérer des commerces, restaurants, hôtels et services.",
+  "lang": "fr-CM",
+  "start_url": "/?explore=1",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#f5f7fb",
+  "theme_color": "#12377f",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Découvrir",
+      "short_name": "Découvrir",
+      "url": "/?explore=1"
+    },
+    {
+      "name": "Espace commerçant",
+      "short_name": "Commerçant",
+      "url": "/?audience=merchant"
+    }
+  ]
+}
