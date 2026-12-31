@@ -1453,7 +1453,7 @@ document.addEventListener('click',function(e){
  const shopCard=e.target.closest('.vp-shop-chip');
  if(shopCard){const a=shopCard.querySelector('a[href*="shop="]');if(a)location.href=a.getAttribute('href')}
 });
-window.addEventListener('popstate',()=>{render().catch(e=>console.error('VENTE PLUS navigation:',e))});render().catch(e=>console.error('VENTE PLUS first render:',e));init().catch(e=>{console.error('VENTE PLUS init:',e);if(!new URLSearchParams(location.search).has('auth')){const warning=document.createElement('section');warning.className='wrap panel';warning.innerHTML='<div class="card"><h2>Connexion momentanément indisponible</h2><p class="muted">Certaines fonctions nécessitent une connexion. Vous pouvez continuer à consulter la page et réessayer.</p><button onclick="init()">Réessayer</button></div>';app.prepend(warning)}});
+window.addEventListener('popstate',()=>{render().catch(e=>console.error('VENTE PLUS navigation:',e))});init().catch(e=>{console.error('VENTE PLUS init:',e);if(!new URLSearchParams(location.search).has('auth')){const warning=document.createElement('section');warning.className='wrap panel';warning.innerHTML='<div class="card"><h2>Connexion momentanément indisponible</h2><p class="muted">Certaines fonctions nécessitent une connexion. Vous pouvez continuer à consulter la page et réessayer.</p><button onclick="init()">Réessayer</button></div>';app.prepend(warning)}});
 </script></body></html>
 /* Correctif définitif : les icônes des univers ne doivent jamais recouvrir les libellés. */
 .vp-universe-tile{position:relative!important;padding:18px 16px 16px 62px!important;justify-content:flex-end!important;align-items:flex-start!important;}
