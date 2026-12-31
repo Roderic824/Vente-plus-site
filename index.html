@@ -889,17 +889,66 @@ footer{background:#fff;border-top:1px solid var(--line);color:#8b94a6}
 .vp-discovery .vp-feed-card[data-kind="product"] .vp-feed-actions button{border-radius:50%!important;font-size:19px!important}
 @media(max-width:800px){.vp-discovery .vp-feed-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.vp-discovery .vp-feed-card[data-kind="product"] .vp-feed-image{aspect-ratio:1/1!important;margin:7px 7px 0!important}.vp-discovery .vp-feed-thumbs{gap:5px!important;padding:7px 7px 0!important}.vp-discovery .vp-feed-thumbs .vp-product-thumb{width:40px!important;height:40px!important;flex-basis:40px!important}.vp-discovery .vp-feed-card[data-kind="product"] .vp-feed-content{padding:9px!important;gap:5px!important}.vp-discovery .vp-feed-card[data-kind="product"] .vp-feed-content h3{font-size:13px!important}.vp-discovery .vp-feed-card[data-kind="product"] .vp-feed-content>p{font-size:10px!important;min-height:29px!important}.vp-discovery .vp-feed-card[data-kind="product"] .vp-feed-price{font-size:15px!important}.vp-discovery .vp-feed-card[data-kind="product"] .vp-feed-actions{grid-template-columns:1fr 1fr!important;gap:5px!important}.vp-discovery .vp-feed-card[data-kind="product"] .vp-feed-actions>*{font-size:10px!important;min-height:34px!important}.vp-discovery .vp-feed-card[data-kind="product"] .vp-feed-actions button{display:none!important}}
 </style>
+
+
 <style id="vp-universe-layout-final">
-/* VENTE PLUS — univers : structure en grille pour isoler les icônes des libellés */
-.vp-universe-tile{display:grid!important;grid-template-columns:42px minmax(0,1fr)!important;grid-template-rows:auto auto auto auto!important;column-gap:10px!important;row-gap:4px!important;align-content:end!important;align-items:center!important;padding:16px!important;text-align:left!important;position:relative!important;overflow:hidden!important}
-.vp-universe-tile>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;z-index:0!important}
-.vp-universe-tile:before{z-index:1!important}
-.vp-universe-tile>.vp-universe-icon{grid-column:1!important;grid-row:1 / span 3!important;position:relative!important;inset:auto!important;z-index:2!important;display:grid!important;place-items:center!important;width:40px!important;height:40px!important;margin:0!important;border-radius:12px!important;background:rgba(255,255,255,.2)!important;font-size:22px!important;line-height:1!important;align-self:center!important}
-.vp-universe-tile>span:not(.vp-universe-icon){grid-column:2!important;grid-row:1!important;margin:0!important;max-width:100%!important;position:relative!important;z-index:2!important}
-.vp-universe-tile>b{grid-column:2!important;grid-row:2!important;margin:0!important;max-width:100%!important;position:relative!important;z-index:2!important;overflow-wrap:anywhere!important}
-.vp-universe-tile>small{grid-column:2!important;grid-row:3!important;margin:0!important;max-width:100%!important;position:relative!important;z-index:2!important}
-.vp-universe-tile>.vp-universe-cta{grid-column:1 / -1!important;grid-row:4!important;position:relative!important;z-index:2!important;margin:7px 0 0!important;display:inline-flex!important;align-items:center!important;gap:6px!important}
-@media(max-width:600px){.vp-universe-tile{grid-template-columns:38px minmax(0,1fr)!important;column-gap:9px!important;min-height:148px!important;padding:14px!important}.vp-universe-tile>.vp-universe-icon{width:36px!important;height:36px!important;font-size:20px!important}.vp-universe-tile>b{font-size:15px!important;line-height:1.2!important}.vp-universe-tile>small{font-size:10px!important;line-height:1.3!important}}
+/* Cartes univers : icône dans la photo, textes nets dans une zone blanche distincte */
+.vp-universe-tile{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ justify-content:flex-start!important;gap:4px!important;position:relative!important;
+ height:246px!important;min-height:246px!important;padding:0 15px 13px!important;
+ overflow:hidden!important;background:#fff!important;color:#14284b!important;
+ text-align:left!important;isolation:isolate!important;
+}
+.vp-universe-tile:before{content:none!important}
+.vp-universe-tile>img{
+ position:absolute!important;top:0!important;left:0!important;right:0!important;
+ width:100%!important;height:46%!important;object-fit:cover!important;
+ border-radius:16px 16px 0 0!important;z-index:0!important;
+}
+.vp-universe-tile .vp-universe-icon{
+ position:absolute!important;top:13px!important;left:13px!important;z-index:2!important;
+ display:grid!important;place-items:center!important;width:43px!important;height:43px!important;
+ margin:0!important;border:3px solid #fff!important;border-radius:50%!important;
+ background:#123d8a!important;color:#fff!important;font-size:20px!important;line-height:1!important;
+ box-shadow:0 3px 10px #10284a30!important;
+}
+.vp-universe-tile>span:not(.vp-universe-icon){
+ display:block!important;position:relative!important;z-index:1!important;
+ margin:calc(46% + 5px) 0 0!important;padding:0!important;
+ color:#68758a!important;font-size:9px!important;line-height:1.25!important;
+ font-weight:900!important;letter-spacing:.8px!important;max-width:100%!important;
+}
+.vp-universe-tile>b{
+ display:block!important;position:relative!important;z-index:1!important;
+ margin:0!important;padding:0!important;color:#132b50!important;
+ font-size:16px!important;line-height:1.2!important;font-weight:850!important;
+ max-width:100%!important;overflow-wrap:normal!important;
+}
+.vp-universe-tile>small{
+ display:block!important;position:relative!important;z-index:1!important;
+ margin:0!important;padding:0!important;color:#59677b!important;
+ font-size:11px!important;line-height:1.3!important;min-height:0!important;
+ max-width:100%!important;overflow:visible!important;
+}
+.vp-universe-tile .vp-universe-cta{
+ display:flex!important;position:relative!important;z-index:1!important;
+ align-items:center!important;justify-content:center!important;gap:8px!important;
+ align-self:stretch!important;width:100%!important;min-height:34px!important;
+ margin:auto 0 0!important;padding:5px 10px!important;border-radius:999px!important;
+ background:#123f9a!important;color:#fff!important;font-size:11px!important;
+ line-height:1.2!important;font-weight:800!important;font-style:normal!important;
+}
+.vp-universe-tile .vp-universe-cta span{font-size:15px!important;color:#fff!important}
+@media(max-width:600px){
+ .vp-universe-tile{height:208px!important;min-height:208px!important;flex:0 0 76%!important;width:76%!important;padding:0 13px 10px!important;gap:4px!important}
+ .vp-universe-tile>img{height:44%!important}
+ .vp-universe-tile .vp-universe-icon{top:11px!important;left:11px!important;width:40px!important;height:40px!important;font-size:19px!important}
+ .vp-universe-tile>span:not(.vp-universe-icon){margin-top:calc(44% + 5px)!important;font-size:8px!important}
+ .vp-universe-tile>b{font-size:15px!important;line-height:1.2!important}
+ .vp-universe-tile>small{font-size:10px!important;line-height:1.3!important}
+ .vp-universe-tile .vp-universe-cta{min-height:31px!important;font-size:10px!important}
+}
 </style>
 </head><body><header><a class="logo" href="/" style="color:inherit;text-decoration:none">VENTE <span>PLUS</span></a><div class="vp-header-actions" id="vpHeaderNav"><button class="light" onclick="openExplore()">Découvrir</button><button class="ghost" onclick="openMoments()">Vidéos</button><a class="btn ghost" href="/?audience=merchant">Espace commerçant</a><button class="ghost" onclick="authPage('login')">Connexion</button></div></header><main id="app"></main><footer>© 2026 VENTE PLUS — Une plateforme, plusieurs activités.</footer><script>
 const SUPABASE_URL='https://gkslcvfxkmrmtltwjwey.supabase.co',KEY='sb_publishable_2ZtlvkAOfs_CUhBOXgoIJg_QHN3Q2iZ';let db=null,supabaseReady=null,session=null,profile=null,shops=[],shop=null,tab='home',cart={};let liveChannel=null,shopDeliveryZones=[];
