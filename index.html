@@ -209,7 +209,7 @@ footer{background:#fff;border-top:1px solid var(--line);color:#8b94a6}
 .vp-market-search>span{font-size:25px;color:#7b70dc}.vp-market-search input{flex:1;min-width:0;border:0;outline:0!important;box-shadow:none!important;padding:11px 4px;font:inherit;background:transparent}.vp-market-search button{white-space:nowrap;padding:13px 20px}
 .vp-market-trust{display:flex;gap:16px;flex-wrap:wrap;color:#66728a;font-size:12px;font-weight:700}
 .vp-market-visual{height:350px;position:relative;max-width:500px;width:100%;margin:auto}
-.vp-market-photo{position:absolute;overflow:hidden;border:7px solid #fff;border-radius:23px;box-shadow:0 20px 55px rgba(26,31,56,.16);background:#e8e8f0}.vp-market-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.vp-market-photo{position:absolute;overflow:hidden;border:7px solid #fff;border-radius:23px;box-shadow:0 20px 55px rgba(26,31,56,.16);background:#e8e8f0}.vp-market-photo img{width:100%;height:100%;object-fit:cover;display:block}.vp-market-photo img{transition:opacity 1.1s ease-in-out,transform 1.1s ease-in-out}.vp-market-photo img.vp-image-changing{opacity:.94;transform:scale(1.004)}
 .vp-market-photo-main{inset:8px 35px 32px 5px}.vp-market-photo-small{width:42%;height:43%;right:0;bottom:0;border-width:6px}
 .vp-market-floating{position:absolute;left:0;bottom:4px;background:#fff;border:1px solid #eeeef5;border-radius:13px;padding:12px 16px;box-shadow:0 12px 30px #1b23421a;display:grid;gap:3px}.vp-market-floating b{font-size:13px}.vp-market-floating span{font-size:11px;color:var(--muted)}
 .vp-sector-rail{display:flex;gap:10px;overflow-x:auto;padding-top:20px;padding-bottom:19px;scrollbar-width:thin}
@@ -1351,7 +1351,7 @@ function startMarketplaceHeroCarousel(){
    currentMain.src=mainImages[next][0];currentMain.alt=mainImages[next][1];
    currentSmall.src=smallImages[next][0];currentSmall.alt=smallImages[next][1];
    currentMain.classList.remove('vp-image-changing');currentSmall.classList.remove('vp-image-changing');
-  },220);
+  },1100);
  };
  if(!vpHeroCarouselBound){
   document.addEventListener('visibilitychange',()=>{
