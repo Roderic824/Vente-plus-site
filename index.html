@@ -1082,24 +1082,25 @@ document.getElementById('zoneForm').onsubmit=async e=>{e.preventDefault();const 
 return
 }
 if(tab==='home'){
-const [a,b,c,d]=await Promise.all([
+const [a,b,c,d,m]=await Promise.all([
 db.from('orders').select('id,order_number,status,total,customer_name,created_at').eq('shop_id',shop.id).order('created_at',{ascending:false}).limit(8),
 db.from('products').select('id,name,stock,is_active').eq('shop_id',shop.id).limit(300),
 db.from('reservations').select('id,status,guest_name,start_date,created_at').eq('shop_id',shop.id).order('created_at',{ascending:false}).limit(100),
-db.from('conversations').select('id,status').eq('shop_id',shop.id).eq('status','open').limit(100)
+db.from('conversations').select('id,status').eq('shop_id',shop.id).eq('status','open').limit(100),
+db.rpc('get_shop_dashboard_metrics',{p_shop_id:shop.id})
 ]);
-const err=a.error||b.error||c.error||d.error;
+const err=a.error||b.error||c.error||d.error||m.error;
 if(err){el.innerHTML='<div class="card"><h3>Tableau de bord indisponible</h3><p class="muted">'+esc(err.message)+'</p><button onclick="manageView()">Réessayer</button></div>';return}
-const O=a.data||[],P=b.data||[],R=c.data||[],M=d.data||[];
-const pending=O.filter(x=>x.status==='pending').length,waiting=R.filter(x=>x.status==='pending').length;
-const turnover=O.filter(x=>x.status!=='cancelled').reduce((n,x)=>n+Number(x.total||0),0);
+const O=a.data||[],P=b.data||[],R=c.data||[],M=d.data||[],V=m.data||{};
+const pending=Number(V.orders_pending||0),waiting=Number(V.reservations_pending||0);
+const turnover=Number(V.revenue_total||0);
 const low=P.filter(x=>x.is_active&&Number(x.stock||0)<=5);
 const metric=(label,value,sub)=>'<div class="card vp-home-metric"><span class="muted">'+label+'</span><strong>'+value+'</strong><small class="muted">'+sub+'</small></div>';
 const sector=shop.business_type==='restaurant'?'restaurant':shop.business_type==='hotel'?'hotel':'retail';
 const catalogLabel=sector==='restaurant'?'Carte et menu':sector==='hotel'?'Chambres et offres':'Catalogue';
 const storefrontPreview='<section class="vp-dashboard-preview"><div class="vp-dashboard-preview-image" style="background-image:linear-gradient(90deg,#111b36b8,#111b3620),url(&quot;'+esc(shop.cover_image_url||'')+'&quot;)"><div class="vp-dashboard-preview-brand">'+(shop.logo_url?'<img src="'+esc(shop.logo_url)+'" alt="Logo de '+esc(shop.name)+'">':'<span>'+esc((shop.name||'V').slice(0,1))+'</span>')+'<div><small>APERÇU DE VOTRE VITRINE</small><b>'+esc(shop.name)+'</b></div></div><p>'+esc(shop.description||'Votre établissement sur VENTE PLUS')+'</p></div><div class="vp-dashboard-preview-action"><span>Voici ce que vos visiteurs voient.</span><a class="btn" href="/?shop='+encodeURIComponent(shop.slug)+'" target="_blank" rel="noopener">Ouvrir ma vitrine ↗</a></div></section>';
 el.innerHTML='<div class="vp-home-hero"><div><span class="pill">'+esc(type(shop.business_type)).toUpperCase()+'</span><h2>Bonjour, '+esc(shop.name)+'</h2><p>Voici les priorités et l’activité récente de votre établissement.</p></div><div class="vp-home-actions"><button onclick="tab=\'orders\';manageView()">Voir les commandes</button><button class="light" onclick="tab=\'catalog\';manageView()">Gérer '+catalogLabel+'</button></div></div>'+storefrontPreview+
-'<div class="grid vp-home-metrics">'+metric('Commandes récentes',O.length,'8 dernières commandes')+metric('À traiter',pending,'commandes en attente')+metric('Réservations à confirmer',waiting,'demandes en attente')+metric('Valeur des commandes',cash(turnover),'commandes non annulées')+'</div>'+
+'<div class="grid vp-home-metrics">'+metric('Commandes au total',Number(V.orders_total||0),'Toutes les commandes enregistrées')+metric('À traiter',pending,'commandes en attente')+metric('Réservations à confirmer',waiting,'demandes en attente')+metric('Valeur des commandes',cash(turnover),'Total hors commandes annulées')+'</div>'+
 '<div class="grid vp-home-columns"><div class="card"><div class="row"><div><h3>Commandes récentes</h3><p class="muted">Les dernières activités de vente.</p></div><button class="light" onclick="tab=\'orders\';manageView()">Tout voir</button></div>'+
 (O.map(x=>'<div class="vp-home-row"><div><b>'+esc(x.order_number||'Commande')+'</b><small>'+esc(x.customer_name||'Client')+' · '+new Date(x.created_at).toLocaleDateString('fr-FR')+'</small></div><div class="vp-home-row-right"><b>'+cash(x.total)+'</b><small>'+esc(x.status)+'</small></div></div>').join('')||'<div class="empty">Aucune commande enregistrée.</div>')+'</div>'+
 '<div class="card"><h3>À surveiller</h3><p class="muted">Les points nécessitant votre attention.</p><div class="vp-home-stat"><span>'+catalogLabel+'</span><b>'+P.length+'</b></div><div class="vp-home-stat"><span>Éléments actifs</span><b>'+P.filter(x=>x.is_active).length+'</b></div><div class="vp-home-stat"><span>Stock faible</span><b class="'+(low.length?'vp-home-alert':'')+'">'+low.length+'</b></div><div class="vp-home-stat"><span>Conversations ouvertes</span><b>'+M.length+'</b></div><div class="vp-home-stat"><span>Demandes de réservation</span><b>'+R.length+'</b></div>'+(low.length?'<div class="vp-home-warning"><b>Stock à vérifier</b><p>'+low.slice(0,5).map(x=>esc(x.name)+' ('+Number(x.stock||0)+')').join(' · ')+'</p><button class="light" onclick="tab=\'catalog\';manageView()">Voir le catalogue</button></div>':'<p class="muted" style="margin-top:14px">Aucune alerte de stock détectée.</p>')+'</div></div>'+
@@ -1107,31 +1108,31 @@ el.innerHTML='<div class="vp-home-hero"><div><span class="pill">'+esc(type(shop.
 return
 }
 if(tab==='analytics'){
-const [{data:orders,error:oe},{data:products,error:pe},{data:reservations,error:re},{data:momentEvents,error:me}]=await Promise.all([
-db.from('orders').select('order_number,total,status,created_at').eq('shop_id',shop.id).order('created_at',{ascending:false}).limit(500),
+const [{data:orders,error:oe},{data:products,error:pe},{data:reservations,error:re},{data:momentEvents,error:me},{data:summary,error:se}]=await Promise.all([
+db.from('orders').select('order_number,total,status,created_at').eq('shop_id',shop.id).order('created_at',{ascending:false}).limit(15),
 db.from('products').select('id,name,stock,is_active').eq('shop_id',shop.id),
-db.from('reservations').select('id,status,request_type,created_at').eq('shop_id',shop.id).limit(500),
-db.from('shop_post_events').select('event_type,watch_ms,created_at').eq('shop_id',shop.id).gte('created_at',new Date(Date.now()-30*86400000).toISOString()).limit(5000)
+db.from('reservations').select('id').eq('shop_id',shop.id).limit(1),
+db.from('shop_post_events').select('event_type,watch_ms,created_at').eq('shop_id',shop.id).gte('created_at',new Date(Date.now()-30*86400000).toISOString()).limit(5000),
+db.rpc('get_shop_dashboard_metrics',{p_shop_id:shop.id})
 ]);
-if(oe||pe||re){el.innerHTML='<div class="card">Impossible de charger les analyses : '+esc((oe||pe||re).message)+'</div>';return}
+if(oe||pe||re||se){el.innerHTML='<div class="card">Impossible de charger les analyses : '+esc((oe||pe||re||se).message)+'</div>';return}
 if(me)console.warn('Analyses Moments indisponibles:',me.message);
-const O=orders||[],P=products||[],R=reservations||[],ME=momentEvents||[];
+const O=orders||[],P=products||[],R=reservations||[],ME=momentEvents||[],V=summary||{};
 const momentViews=ME.filter(x=>x.event_type==='view').length,momentCompletions=ME.filter(x=>x.event_type==='complete').length,momentWatch=Math.round(ME.filter(x=>x.event_type==='watch'||x.event_type==='complete').reduce((a,x)=>a+Number(x.watch_ms||0),0)/60000);
-const revenue=O.filter(x=>x.status!=='cancelled').reduce((a,x)=>a+Number(x.total||0),0);
-const pending=O.filter(x=>x.status==='pending').length,completed=O.filter(x=>x.status==='completed').length;
+const revenue=Number(V.revenue_total||0);
+const pending=Number(V.orders_pending||0),completed=Number(V.orders_completed||0);
 const low=P.filter(x=>Number(x.stock)<=5&&x.is_active).length;
-const month=new Date();month.setDate(1);
-const monthly=O.filter(x=>new Date(x.created_at)>=month&&x.status!=='cancelled').reduce((a,x)=>a+Number(x.total||0),0);
-const daily=Array.from({length:30},(_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(29-i));const key=d.toISOString().slice(0,10);const rows=O.filter(x=>String(x.created_at||'').slice(0,10)===key&&x.status!=='cancelled');return {date:d,orders:rows.length,revenue:rows.reduce((n,x)=>n+Number(x.total||0),0)}});
+const monthly=Number(V.revenue_month||0);
+const daily=(Array.isArray(V.daily)?V.daily:[]).map(x=>({...x,date:new Date(x.date+'T00:00:00')}));
 const chart=(values,label,format)=>{const W=720,H=210,L=12,R=12,T=14,B=22,innerW=W-L-R,innerH=H-T-B,max=Math.max(1,...values),pts=values.map((v,i)=>[L+(i/(Math.max(1,values.length-1)))*innerW,T+innerH-(v/max)*innerH]),path=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' '),area=path+' L '+(L+innerW)+' '+(T+innerH)+' L '+L+' '+(T+innerH)+' Z';return '<div class="vp-chart-wrap"><div class="vp-chart-summary"><span>'+label+'</span><b>'+format(values.reduce((a,b)=>a+b,0))+'</b></div><svg class="vp-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+label+' sur les 30 derniers jours"><defs><linearGradient id="vpChartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#6555e9" stop-opacity=".22"/><stop offset="100%" stop-color="#6555e9" stop-opacity="0"/></linearGradient></defs><path d="M '+L+' '+(T+innerH*.0)+' H '+(L+innerW)+' M '+L+' '+(T+innerH*.5)+' H '+(L+innerW)+' M '+L+' '+(T+innerH)+' H '+(L+innerW)+'" class="vp-chart-grid"/><path d="'+area+'" fill="url(#vpChartFill)"/><path d="'+path+'" class="vp-chart-line"/>'+pts.map((p,i)=>i===pts.length-1?'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4.5" class="vp-chart-dot"/>':'').join('')+'</svg><div class="vp-chart-dates"><span>'+daily[0].date.toLocaleDateString('fr-FR',{day:'2-digit',month:'short'})+'</span><span>'+daily[14].date.toLocaleDateString('fr-FR',{day:'2-digit',month:'short'})+'</span><span>'+daily[29].date.toLocaleDateString('fr-FR',{day:'2-digit',month:'short'})+'</span></div></div>'};
 const metric=(v,l,sub)=>'<div class="card vp-analytics-metric"><span class="muted">'+l+'</span><strong>'+v+'</strong>'+(sub?'<small class="muted">'+sub+'</small>':'')+'</div>';
 el.innerHTML='<div class="vp-analytics-intro"><div><span class="pill">VUE D’ENSEMBLE</span><h2>Les performances de votre établissement</h2><p class="muted">Suivez vos ventes et votre activité sur les 30 derniers jours.</p></div><button class="light" onclick="tab=\'home\';manageView()">← Tableau de bord</button></div>'+
-'<div class="grid vp-analytics-metrics">'+metric(O.length,'Commandes reçues','Jusqu’aux 500 dernières')+metric(cash(revenue),'Valeur des commandes','Hors commandes annulées')+metric(cash(monthly),'Chiffre du mois','Depuis le 1er du mois')+metric(pending,'À traiter','Commandes en attente')+metric(completed,'Terminées','Commandes finalisées')+metric(R.length,'Réservations','Demandes enregistrées')+'</div>'+
+'<div class="grid vp-analytics-metrics">'+metric(Number(V.orders_total||0),'Commandes reçues','Toutes les commandes enregistrées')+metric(cash(revenue),'Valeur des commandes','Hors commandes annulées')+metric(cash(monthly),'Chiffre du mois','Depuis le 1er du mois')+metric(pending,'À traiter','Commandes en attente')+metric(completed,'Terminées','Commandes finalisées')+metric(Number(V.reservations_total||0),'Réservations','Toutes les demandes enregistrées')+'</div>'+
 '<div class="vp-analytics-charts"><div class="card">'+chart(daily.map(x=>x.revenue),'Chiffre des commandes · 30 jours',cash)+'</div><div class="card">'+chart(daily.map(x=>x.orders),'Nombre de commandes · 30 jours',v=>String(v)+' commandes')+'</div></div>'+
-'<div class="grid vp-analytics-lower"><div class="card"><h3>État des commandes</h3>'+['pending','confirmed','preparing','shipped','completed','cancelled'].map(s=>'<p class="row"><span>'+({pending:'En attente',confirmed:'Confirmées',preparing:'En préparation',shipped:'Expédiées',completed:'Terminées',cancelled:'Annulées'}[s])+'</span><b>'+O.filter(x=>x.status===s).length+'</b></p>').join('')+'</div>'+
+'<div class="grid vp-analytics-lower"><div class="card"><h3>État des commandes</h3>'+['pending','confirmed','preparing','shipped','completed','cancelled'].map(s=>'<p class="row"><span>'+({pending:'En attente',confirmed:'Confirmées',preparing:'En préparation',shipped:'Expédiées',completed:'Terminées',cancelled:'Annulées'}[s])+'</span><b>'+Number((V.status_counts||{})[s]||0)+'</b></p>').join('')+'</div>'+
 '<div class="card"><h3>Stock à surveiller</h3>'+(P.filter(x=>Number(x.stock)<=5&&x.is_active).sort((a,b)=>a.stock-b.stock).slice(0,12).map(x=>'<p class="row"><span>'+esc(x.name)+'</span><b>'+x.stock+'</b></p>').join('')||'<p class="muted">Aucun article en stock faible.</p>')+'</div>'+
 '<div class="card"><h3>Contenus vidéo · 30 jours</h3><div class="vp-home-stat"><span>Vues</span><b>'+momentViews+'</b></div><div class="vp-home-stat"><span>Temps visionné</span><b>'+momentWatch+' min</b></div><div class="vp-home-stat"><span>Vidéos terminées</span><b>'+momentCompletions+'</b></div></div></div>'+
-'<div class="card"><div class="row"><div><h3>Commandes récentes</h3><p class="muted">Données limitées aux 500 dernières commandes.</p></div><button class="light" onclick="exportShopOrders()">Exporter CSV</button></div>'+
+'<div class="card"><div class="row"><div><h3>Commandes récentes</h3><p class="muted">Les 15 commandes les plus récentes.</p></div><button class="light" onclick="exportShopOrders()">Exporter CSV</button></div>'+
 (O.slice(0,15).map(x=>'<div class="row" style="padding:10px 0;border-top:1px solid var(--line)"><span>'+esc(x.order_number||'Commande')+' · '+new Date(x.created_at).toLocaleDateString('fr-FR')+'</span><b>'+cash(x.total)+'</b></div>').join('')||'<p class="muted">Aucune commande.</p>')+'</div>';
 return
 }
