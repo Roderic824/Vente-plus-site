@@ -1290,7 +1290,7 @@ function initInlineMomentAutoplay(){
 }
 function openMoments(){const t=document.getElementById('vpMomentsAnchor')||document.getElementById('vpDiscoveryHome');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});else location.href='/?moments=1'}
 
-function openExplore(){const el=document.getElementById('vpDiscoveryHome')||document.getElementById('discover-section');if(el){el.scrollIntoView({behavior:'smooth',block:'start'});return}location.href='/#vpDiscoveryHome'}
+function openExplore(){const el=document.getElementById('vpDiscoveryHome')||document.getElementById('discover-section');if(el){el.scrollIntoView({behavior:'smooth',block:'start'});return}location.href='/?explore=1'}
 let vpMomentLikedByMe=new Set(),vpMomentLikesByPost={},vpMomentCommentCounts={};
 function normalizeDiscoveryText(value){return String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,' ').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ')}
 function smartSearchDistance(a,b){if(a===b)return 0;if(!a||!b)return Math.max(a.length,b.length);let prev=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const cur=[i];for(let j=1;j<=b.length;j++)cur[j]=Math.min(cur[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur}return prev[b.length]}
