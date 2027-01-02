@@ -1,4 +1,4 @@
-const CACHE_NAME = "vp-shell-2026-12-31-v1";
+const CACHE_NAME = "vp-shell-2027-01-02-brand-v2";
 const CORE_ASSETS = ["/", "/manifest.webmanifest", "/icon.svg"];
 
 self.addEventListener("install", (event) => {
