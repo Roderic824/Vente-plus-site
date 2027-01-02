@@ -1722,6 +1722,17 @@ window.addEventListener('popstate',()=>{render().catch(e=>console.error('VENTE P
   description.textContent='Ajoutez VENTE PLUS à votre écran d’accueil pour y accéder comme à une application.';
   help.textContent='Dans Safari : Partager → Sur l’écran d’accueil → Ajouter.';
   help.hidden=false;setTimeout(show,4500);
+ }else{
+  setTimeout(function(){
+   if(installEvent||standalone)return;
+   description.textContent=isAndroid
+    ?'Installez VENTE PLUS sur votre téléphone pour y accéder rapidement depuis votre écran d’accueil.'
+    :'Vous pouvez installer VENTE PLUS depuis le menu de votre navigateur pour y accéder comme à une application.';
+   help.textContent=isAndroid
+    ?'Dans le menu ⋮ du navigateur, choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».'
+    :'Recherchez « Installer VENTE PLUS » ou « Installer cette application » dans le menu de votre navigateur.';
+   help.hidden=false;action.textContent='Voir comment installer';show();
+  },8000);
  }
 })();
 </script>
