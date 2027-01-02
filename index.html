@@ -1639,4 +1639,90 @@ document.addEventListener('click',function(e){
 });
 if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(e=>console.warn('Installation hors ligne indisponible:',e)))}
 window.addEventListener('popstate',()=>{render().catch(e=>console.error('VENTE PLUS navigation:',e))});init().catch(e=>{console.error('VENTE PLUS init:',e);if(!new URLSearchParams(location.search).has('auth')){const warning=document.createElement('section');warning.className='wrap panel';warning.innerHTML='<div class="card"><h2>Connexion momentanément indisponible</h2><p class="muted">Certaines fonctions nécessitent une connexion. Vous pouvez continuer à consulter la page et réessayer.</p><button onclick="init()">Réessayer</button></div>';app.prepend(warning)}});
-</script></body></html>
+</script>
+<style id="vp-install-styles">
+#vp-install-invite{position:fixed;z-index:99999;left:16px;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;padding:16px;background:#fff;border:1px solid #e6e9f2;border-radius:20px;box-shadow:0 16px 48px rgba(20,32,65,.22);display:none;color:#1c2438;font-family:Inter,system-ui,sans-serif}
+#vp-install-invite.is-visible{display:block;animation:vpInstallIn .22s ease-out}
+#vp-install-invite .vp-install-top{display:flex;align-items:flex-start;gap:12px}
+#vp-install-invite .vp-install-mark{width:44px;height:44px;flex:0 0 44px;border-radius:13px;background:#12377f;color:#fff;display:grid;place-items:center;font-weight:900;font-size:23px}
+#vp-install-invite .vp-install-copy{min-width:0;flex:1}
+#vp-install-invite .vp-install-title{font-weight:850;font-size:16px;margin:1px 0 4px}
+#vp-install-invite .vp-install-desc{font-size:13px;line-height:1.45;color:#687389;margin:0}
+#vp-install-invite .vp-install-actions{display:flex;gap:9px;margin-top:14px}
+#vp-install-invite .vp-install-actions button{flex:1;padding:11px 13px;border-radius:11px;font-weight:800;font-size:13px}
+#vp-install-invite .vp-install-later{background:#f1f3f8;color:#47536a}
+#vp-install-invite .vp-install-close{border:0;background:transparent;color:#7a8497;padding:2px 5px;font-size:22px;line-height:1;cursor:pointer}
+#vp-install-invite .vp-install-help{font-size:12px;line-height:1.45;color:#687389;margin:10px 0 0}
+@keyframes vpInstallIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:700px){#vp-install-invite{left:auto;right:22px;bottom:22px;margin:0}}
+@media(prefers-reduced-motion:reduce){#vp-install-invite.is-visible{animation:none}}
+</style>
+<aside id="vp-install-invite" role="dialog" aria-label="Installer VENTE PLUS" aria-live="polite">
+ <div class="vp-install-top">
+  <div class="vp-install-mark" aria-hidden="true">N</div>
+  <div class="vp-install-copy">
+   <div class="vp-install-title">Retrouvez VENTE PLUS sur votre téléphone</div>
+   <p class="vp-install-desc" id="vp-install-description">Installez l’application pour y accéder rapidement, comme à vos applications habituelles.</p>
+  </div>
+  <button type="button" class="vp-install-close" id="vp-install-close" aria-label="Fermer">×</button>
+ </div>
+ <div class="vp-install-actions">
+  <button type="button" id="vp-install-action">Installer l’application</button>
+  <button type="button" class="vp-install-later" id="vp-install-later">Plus tard</button>
+ </div>
+ <p class="vp-install-help" id="vp-install-help" hidden></p>
+</aside>
+<script id="vp-install-manager">
+(function(){
+ const panel=document.getElementById('vp-install-invite');
+ if(!panel)return;
+ const action=document.getElementById('vp-install-action');
+ const later=document.getElementById('vp-install-later');
+ const close=document.getElementById('vp-install-close');
+ const description=document.getElementById('vp-install-description');
+ const help=document.getElementById('vp-install-help');
+ const standalone=window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: minimal-ui)').matches||navigator.standalone===true;
+ if(standalone)return;
+ let installEvent=null;
+ let isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ let isAndroid=/android/i.test(navigator.userAgent);
+ let dismissedAt=0;
+ try{dismissedAt=Number(localStorage.getItem('vp_install_invite_dismissed_at')||0)}catch(e){}
+ if(dismissedAt&&Date.now()-dismissedAt<7*24*60*60*1000)return;
+ function show(){panel.classList.add('is-visible')}
+ function hide(){panel.classList.remove('is-visible')}
+ function dismiss(){try{localStorage.setItem('vp_install_invite_dismissed_at',String(Date.now()))}catch(e){}hide()}
+ window.addEventListener('beforeinstallprompt',function(event){
+  event.preventDefault();installEvent=event;
+  description.textContent='Installez VENTE PLUS pour retrouver votre espace en un geste, sans passer par le navigateur.';
+  action.textContent='Installer VENTE PLUS';help.hidden=true;
+  setTimeout(show,1800);
+ });
+ window.addEventListener('appinstalled',function(){installEvent=null;hide();try{localStorage.removeItem('vp_install_invite_dismissed_at')}catch(e){}});
+ action.addEventListener('click',async function(){
+  if(installEvent){
+   const promptEvent=installEvent;installEvent=null;
+   try{await promptEvent.prompt();const choice=await promptEvent.userChoice;if(choice&&choice.outcome==='accepted')hide();else dismiss()}catch(e){dismiss()}
+   return;
+  }
+  if(isIOS){
+   description.textContent='Pour installer VENTE PLUS : appuyez sur le bouton Partager de Safari, puis choisissez « Sur l’écran d’accueil ».';
+   help.textContent='Cette installation se fait depuis Safari. Si vous utilisez un autre navigateur, ouvrez d’abord cette page dans Safari.';
+   help.hidden=false;action.textContent='J’ai compris';action.onclick=dismiss;return;
+  }
+  if(isAndroid){
+   description.textContent='Si l’installation automatique n’apparaît pas, ouvrez le menu ⋮ de votre navigateur puis choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».';
+   help.hidden=true;action.textContent='J’ai compris';action.onclick=dismiss;return;
+  }
+  description.textContent='Dans le menu de votre navigateur, recherchez « Installer VENTE PLUS » ou « Installer cette application ».';
+  help.hidden=true;action.textContent='J’ai compris';action.onclick=dismiss;
+ });
+ later.addEventListener('click',dismiss);close.addEventListener('click',dismiss);
+ if(isIOS){
+  description.textContent='Ajoutez VENTE PLUS à votre écran d’accueil pour y accéder comme à une application.';
+  help.textContent='Dans Safari : Partager → Sur l’écran d’accueil → Ajouter.';
+  help.hidden=false;setTimeout(show,4500);
+ }
+})();
+</script>
+</body></html>
